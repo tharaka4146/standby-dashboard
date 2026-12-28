@@ -52,7 +52,6 @@ h2 { letter-spacing: -.03em; }
 .now-scene {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(220px, .75fr);
-  border: 1px solid var(--line);
 }
 
 .clock-panel {
@@ -89,7 +88,7 @@ h2 { letter-spacing: -.03em; }
 .today-tasks span { overflow: hidden; text-overflow: ellipsis; }
 .all-done { color: var(--muted); letter-spacing: .16em; font-size: 10px !important; }
 
-.tasks-scene, .calendar-scene, .manage-scene { padding: clamp(18px, 3vw, 44px); border: 1px solid var(--line); }
+.tasks-scene, .calendar-scene, .manage-scene { padding: clamp(18px, 3vw, 44px); }
 .scene-header, .calendar-header, .manage-header { display: flex; justify-content: space-between; align-items: flex-start; }
 .hero-count { color: var(--accent); font-size: clamp(50px, 9vw, 110px); line-height: .7; letter-spacing: -.08em; }
 .task-list { margin-top: clamp(14px, 2vh, 24px); display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
