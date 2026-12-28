@@ -184,6 +184,7 @@ function updateTime(): void {
   $("#minute-hand").style.transform = `rotate(${minutes * 6}deg)`;
   $("#hour-hand").style.transform = `rotate(${hours * 30}deg)`;
   $("#digital-time").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  $("#full-date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" }).toUpperCase();
   document.documentElement.style.setProperty("--accent", weekdayAccents[now.getDay()] ?? weekdayAccents[0]!);
   const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
   if (dateKey !== renderedDateKey) {
@@ -194,11 +195,6 @@ function updateTime(): void {
 }
 
 function renderDate(now: Date): void {
-  const zonePart = new Intl.DateTimeFormat([], { timeZoneName: "long" })
-    .formatToParts(now)
-    .find((part) => part.type === "timeZoneName");
-  const dateLabel = now.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
-  $("#full-date").textContent = `${zonePart?.value ?? "Local time"} · ${dateLabel}`;
   $("#month-label").textContent = now.toLocaleDateString([], { month: "long" }).toUpperCase();
   $("#day-number").textContent = String(now.getDate()).padStart(2, "0");
   $("#weekday-label").textContent = now.toLocaleDateString([], { weekday: "long" }).toUpperCase();
