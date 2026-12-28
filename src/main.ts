@@ -17,7 +17,6 @@ import type { DashboardData, Reminder, ReminderRepeat, ScreenId, TodoItem } from
 import { EMPTY_DATA } from "./types";
 
 const screens: ScreenId[] = ["now", "tasks", "calendar", "manage"];
-const weekdayAccents = ["#ff554d", "#ff8a3d", "#ffd23f", "#83d65b", "#35c8bf", "#5a8cff", "#bd68ee"];
 const app = document.querySelector<HTMLDivElement>("#app");
 if (!app) throw new Error("App root was not found");
 
@@ -39,6 +38,7 @@ app.innerHTML = `
         <article class="scene now-scene" data-screen="now">
           <div class="clock-panel">
             <svg class="analog-clock" viewBox="0 0 300 300" aria-label="Analog clock">
+              <circle class="dial-disc" cx="150" cy="150" r="137"></circle>
               <g id="clock-marks"></g>
               <line id="hour-hand" class="hand hour-hand" x1="150" y1="150" x2="150" y2="84"></line>
               <line id="minute-hand" class="hand minute-hand" x1="150" y1="150" x2="150" y2="54"></line>
@@ -185,7 +185,6 @@ function updateTime(): void {
   $("#hour-hand").style.transform = `rotate(${hours * 30}deg)`;
   $("#digital-time").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   $("#full-date").textContent = now.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" }).toUpperCase();
-  document.documentElement.style.setProperty("--accent", weekdayAccents[now.getDay()] ?? weekdayAccents[0]!);
   const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
   if (dateKey !== renderedDateKey) {
     renderedDateKey = dateKey;
